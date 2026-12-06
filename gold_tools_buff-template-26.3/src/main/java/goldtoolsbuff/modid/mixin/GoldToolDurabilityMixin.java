@@ -1,31 +1,70 @@
 package goldtoolsbuff.modid.mixin;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.core.component.PatchedDataComponentMap;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(CraftingMenu.class)
+import java.util.Optional;
+
+@Mixin(ItemStack.class)
 public abstract class GoldToolDurabilityMixin {
-	@ModifyArg(
-			method = "slotChangedCraftingGrid",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/world/inventory/ResultContainer;setItem(ILnet/minecraft/world/item/ItemStack;)V"
-			),
-			index = 1
+	@Unique
+	private static final int BUFFED_GOLD_DURABILITY = 300;
+
+	@Shadow
+	private int count;
+
+	@Shadow
+	@Final
+	private Holder<Item> item;
+
+	@Shadow
+	@Final
+	private PatchedDataComponentMap components;
+
+	@Inject(
+			method = "<init>(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)V",
+			at = @At("RETURN")
 	)
-	private static ItemStack gold_tools_buff$setCraftedToolDurability(ItemStack result) {
-		if (result.is(Items.GOLDEN_SWORD)
-				|| result.is(Items.GOLDEN_PICKAXE)
-				|| result.is(Items.GOLDEN_AXE)
-				|| result.is(Items.GOLDEN_SHOVEL)
-				|| result.is(Items.GOLDEN_HOE)) {
-			result.set(DataComponents.MAX_DAMAGE, 300);
+	private void gold_tools_buff$setGoldItemDurability(
+			Holder<Item> itemHolder,
+			int initialCount,
+			PatchedDataComponentMap componentMap,
+			CallbackInfo callbackInfo
+	) {
+		if (this.count <= 0 || this.item == null || this.components == null) {
+			return;
 		}
-		return result;
+		if (!this.components.has(DataComponents.MAX_DAMAGE)) {
+			return;
+		}
+		if (!isGoldDurabilityItem(this.item)) {
+			return;
+		}
+
+		ItemStack stack = (ItemStack) (Object) this;
+		if (!stack.hasNonDefault(DataComponents.MAX_DAMAGE)) {
+			stack.set(DataComponents.MAX_DAMAGE, BUFFED_GOLD_DURABILITY);
+		}
+	}
+
+	@Unique
+	private static boolean isGoldDurabilityItem(Holder<Item> itemHolder) {
+		Optional<ResourceKey<Item>> key = itemHolder.unwrapKey();
+		if (key.isEmpty()) {
+			return false;
+		}
+		String path = key.get().identifier().getPath();
+		return path.startsWith("golden_") || path.startsWith("gold_");
 	}
 }

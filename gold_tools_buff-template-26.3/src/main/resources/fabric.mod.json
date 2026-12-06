@@ -3,7 +3,7 @@
 	"id": "gold_tools_buff",
 	"version": "${version}",
 	"name": "Gold Tools Buff",
-	"description": "Crafted golden tools have 300 durability.",
+	"description": "All durability-based golden items (tools, spears, armor, etc.) have 300 durability.",
 	"authors": [
 		"Me!"
 	],

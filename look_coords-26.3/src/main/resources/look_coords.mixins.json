@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "lookcoords.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockPosArgumentMixin",
+		"Vec3ArgumentMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

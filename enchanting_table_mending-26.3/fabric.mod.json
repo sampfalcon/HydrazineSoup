@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "enchanting_table_mending",
+  "version": "1.0.0",
+  "name": "Enchanting Table Mending",
+  "description": "Makes Mending available through the regular enchanting table.",
+  "license": "MIT",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "fabric-resource-loader-v0": "*"
+  }
+}

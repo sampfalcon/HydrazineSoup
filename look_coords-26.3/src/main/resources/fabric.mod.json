@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "look_coords",
+	"version": "${version}",
+	"name": "Look Coords",
+	"description": "Adds 3-token ! look-target coordinates (with offsets and liquid-stopping raycast) to Minecraft commands.",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"lookcoords.LookCoordsMod"
+		]
+	},
+	"mixins": [
+		"look_coords.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

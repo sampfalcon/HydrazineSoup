@@ -3,7 +3,7 @@
 	"id": "pig_saddle_speed",
 	"version": "${version}",
 	"name": "Pig Saddle Speed",
-	"description": "Configurable movement speed boost for saddled pigs.",
+	"description": "Configurable ridden movement speed boost for mounts, in-game commands, and increased Carrot on a Stick durability.",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
