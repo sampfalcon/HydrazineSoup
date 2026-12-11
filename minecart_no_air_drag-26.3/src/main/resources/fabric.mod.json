@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "minecart_no_air_drag",
+	"version": "${version}",
+	"name": "Minecart No Air Drag",
+	"description": "Removes off-rail air drag from minecarts so they maintain momentum in flight.",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"minecartnoairdrag.MinecartNoAirDragMod"
+		]
+	},
+	"mixins": [
+		"minecart_no_air_drag.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

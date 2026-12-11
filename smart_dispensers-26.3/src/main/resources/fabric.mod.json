@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "smart_dispensers",
+	"version": "${version}",
+	"name": "Smart Dispensers",
+	"description": "Vanilla-client-compatible automation for Dispensers and a craftable Minecart with Dispenser.",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"smartdispensers.SmartDispensersMod"
+		]
+	},
+	"mixins": [
+		"smart_dispensers.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

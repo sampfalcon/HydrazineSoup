@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:dispenser",
+    "minecraft:minecart"
+  ],
+  "result": {
+    "id": "minecraft:chest_minecart",
+    "components": {
+      "minecraft:custom_data": {
+        "smart_dispensers:dispenser_minecart": true
+      },
+      "minecraft:custom_name": {
+        "text": "Minecart with Dispenser",
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "text": "3x3 Dispenser on rails",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Sneak + Right-Click to rotate facing",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:enchantment_glint_override": true
+    }
+  }
+}

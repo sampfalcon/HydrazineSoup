@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "smartdispensers.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractMinecartContainerMixin",
+		"AbstractMinecartMixin",
+		"DispenserBlockMixin",
+		"MinecartChestMixin",
+		"VehicleEntityMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
